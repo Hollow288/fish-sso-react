@@ -22,7 +22,7 @@ function normalizeReturnTo(returnTo: string | null) {
 }
 
 export default function Login() {
-  const [username, setUsername] = useState('');
+  const [preferredUsername, setPreferredUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -40,7 +40,7 @@ export default function Login() {
 
     try {
       await authApi.login({
-        username,
+        preferred_username: preferredUsername,
         password
       });
 
@@ -66,15 +66,15 @@ export default function Login() {
       <form className="auth-form auth-form--compact" onSubmit={handleSubmit} autoComplete="off">
         <div className="auth-form__fields">
           <div className="form-group">
-            <label htmlFor="username">用户名</label>
+            <label htmlFor="preferred-username">用户名</label>
             <input
-              id="username"
-              name="login_username"
+              id="preferred-username"
+              name="preferred_username"
               type="text"
               autoComplete="off"
               placeholder="请输入用户名"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              value={preferredUsername}
+              onChange={(e) => setPreferredUsername(e.target.value)}
               required
             />
           </div>

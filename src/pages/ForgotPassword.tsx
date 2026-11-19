@@ -10,7 +10,7 @@ type Step = 'send-code' | 'reset';
 export default function ForgotPassword() {
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>('send-code');
-  const [username, setUsername] = useState('');
+  const [preferredUsername, setPreferredUsername] = useState('');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -38,7 +38,7 @@ export default function ForgotPassword() {
     e.preventDefault();
     setError('');
 
-    if (!username.trim() || !email.trim()) {
+    if (!preferredUsername.trim() || !email.trim()) {
       setError('用户名和邮箱不能为空');
       return;
     }
@@ -50,7 +50,7 @@ export default function ForgotPassword() {
     setIsSubmitting(true);
 
     try {
-      await authApi.sendResetCode({ username, email });
+      await authApi.sendResetCode({ preferred_username: preferredUsername, email });
       setCountdown(60);
       setStep('reset');
     } catch (err: unknown) {
@@ -88,7 +88,7 @@ export default function ForgotPassword() {
     setIsSubmitting(true);
 
     try {
-      await authApi.resetPassword({ username, new_password: newPassword, code });
+      await authApi.resetPassword({ preferred_username: preferredUsername, new_password: newPassword, code });
       navigate('/login', { state: { message: '密码重置成功，请重新登录' } });
     } catch (err: unknown) {
       const data = (err as AxiosError<ErrorResponse>).response?.data;
@@ -112,7 +112,7 @@ export default function ForgotPassword() {
     setIsSubmitting(true);
 
     try {
-      await authApi.sendResetCode({ username, email });
+      await authApi.sendResetCode({ preferred_username: preferredUsername, email });
       setCountdown(60);
       setError('');
     } catch (err: unknown) {
@@ -128,7 +128,7 @@ export default function ForgotPassword() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [countdown, username, email]);
+  }, [countdown, preferredUsername, email]);
 
   return (
     <PageShell
@@ -143,14 +143,14 @@ export default function ForgotPassword() {
         <form className="auth-form auth-form--compact" onSubmit={handleSendCode} autoComplete="off">
           <div className="auth-form__fields">
             <div className="form-group">
-              <label htmlFor="username">用户名</label>
+              <label htmlFor="preferred-username">用户名</label>
               <input
-                id="username"
+                id="preferred-username"
                 type="text"
                 autoComplete="off"
                 placeholder="请输入用户名"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                value={preferredUsername}
+                onChange={(e) => setPreferredUsername(e.target.value)}
               />
             </div>
             <div className="form-group">
@@ -180,7 +180,7 @@ export default function ForgotPassword() {
         <form className="auth-form auth-form--compact" onSubmit={handleReset} autoComplete="off">
           <div className="auth-form__fields">
             <div className="reset-hint">
-              <p>正在重置 <strong>{username}</strong> 的密码</p>
+              <p>正在重置 <strong>{preferredUsername}</strong> 的密码</p>
               <p>验证码已发送至 <strong>{maskEmail(email)}</strong></p>
             </div>
             <div className="form-group">

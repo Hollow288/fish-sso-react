@@ -136,8 +136,8 @@ export default function Consent() {
         <div className="consent-summary">
           <div className="consent-summary__row">
             <span className="consent-summary__label">当前账号</span>
-            <strong className="consent-summary__value">{context.displayName}</strong>
-            <span className="consent-summary__meta">@{context.username}</span>
+            <strong className="consent-summary__value">{context.name || context.preferred_username}</strong>
+            <span className="consent-summary__meta">@{context.preferred_username}</span>
           </div>
           <div className="consent-summary__row">
             <span className="consent-summary__label">客户端</span>

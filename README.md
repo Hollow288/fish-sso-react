@@ -142,3 +142,7 @@ server {
 - axios 实例全局启用了 `withCredentials: true`，请求会自动携带 `SSO_SESSION` Cookie。
 - 登录页的 `return_to` 参数只允许同源路径，外部地址会被忽略，跳回 `/`。
 - OAuth 回调页（`/callback`）仅负责接收参数并转交业务系统；`client_secret` 换 token 的操作应在业务系统服务端完成，不要在浏览器端调用 `/sso/token`。
+
+## 用户字段约定
+
+登录、找回密码请求及授权页、账号页响应统一使用 `preferred_username`，不提供旧字段别名。用户展示名称使用 `name`；账号身份由稳定的 `sub` 标识，邮箱验证状态由 `email_verified` 表示。前后端需使用同一版本部署。

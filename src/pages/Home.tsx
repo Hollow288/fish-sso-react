@@ -236,11 +236,11 @@ export default function Home() {
               {account ? (
                 <>
                   <div className="account-profile__identity">
-                    <span className="account-profile__avatar" aria-hidden="true">{initial(account.name || account.username)}</span>
-                    <div><strong>{account.name || account.username}</strong><span>@{account.username}</span></div>
+                    <span className="account-profile__avatar" aria-hidden="true">{initial(account.name || account.preferred_username)}</span>
+                    <div><strong>{account.name || account.preferred_username}</strong><span>@{account.preferred_username}</span></div>
                   </div>
                   <dl className="account-profile__details">
-                    <div><dt>用户名</dt><dd>{account.username}</dd></div>
+                    <div><dt>用户名</dt><dd>{account.preferred_username}</dd></div>
                     <div><dt>绑定邮箱</dt><dd>{account.email || '未设置'}</dd></div>
                   </dl>
                 </>

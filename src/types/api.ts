@@ -1,5 +1,5 @@
 export interface LoginRequest {
-  username: string;
+  preferred_username: string;
   password: string;
   return_to?: string;
 }
@@ -13,8 +13,8 @@ export interface ConsentContext {
   clientId: string;
   redirectUri: string;
   scopes: string[];
-  username: string;
-  displayName: string;
+  preferred_username: string;
+  name: string | null;
   state?: string;
   nonce?: string;
   scope?: string;
@@ -44,12 +44,12 @@ export interface ErrorResponse {
 }
 
 export interface ResetCodeRequest {
-  username: string;
+  preferred_username: string;
   email: string;
 }
 
 export interface ResetPasswordRequest {
-  username: string;
+  preferred_username: string;
   new_password: string;
   code: string;
 }
@@ -63,9 +63,10 @@ export interface AuthorizedClient {
 
 export interface CurrentUser {
   sub: string;
-  username: string;
-  name: string | null;
-  email: string | null;
+  preferred_username: string;
+  name?: string;
+  email?: string;
+  email_verified?: boolean;
 }
 
 export interface ChangePasswordRequest {
